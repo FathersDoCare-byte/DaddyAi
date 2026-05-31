@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DadAI Initiative | Faith-Rooted AI Support for Fathers in Crisis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a1428;
+            --primary-accent: #d4754e;
+            --secondary-accent: #4a90e2;
+            --text-light: #f5f5f5;
+            --text-muted: #b0b0b0;
+            --warning: #e74c3c;
+            --success: #27ae60;
+            --bg-depth: #1a2332;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            letter-spacing: 0.02em;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-accent);
+        }
+
+        p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 20, 40, 0.98);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-accent);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--bg-depth) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 117, 78, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(74, 144, 226, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 10;
+            text-align: left;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--primary-accent);
+            margin-bottom: 2rem;
+            font-weight: normal;
+        }
+
+        .hero-stat {
+            display: inline-block;
+            background: rgba(212, 117, 78, 0.2);
+            border-left: 4px solid var(--primary-accent);
+            padding: 1rem 1.5rem;
+            margin: 1rem 2rem 1rem 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary-accent);
+            color: var(--primary-dark);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 2rem 1rem 0 0;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .cta-button:hover {
+            background: var(--secondary-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 117, 78, 0.3);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            border: 2px solid var(--secondary-accent);
+            color: var(--secondary-accent);
+        }
+
+        .cta-secondary:hover {
+            background: var(--secondary-accent);
+            color: var(--primary-dark);
+        }
+
+        /* Crisis Resources */
+        .crisis-bar {
+            background: var(--warning);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 0;
+            z-index: 100;
+        }
+
+        .crisis-bar a {
+            color: white;
+            text-decoration: underline;
+            margin: 0 1rem;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-accent);
+        }
+
+        /* Statistics Section */
+        .statistics {
+            background: var(--bg-depth);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(212, 117, 78, 0.1);
+            border: 2px solid var(--primary-accent);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(212, 117, 78, 0.2);
+            box-shadow: 0 15px 40px rgba(212, 117, 78, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-accent);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Mission Section */
+        .mission {
+            background: var(--primary-dark);
+        }
+
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .mission-text h2 {
+            color: var(--primary-accent);
+            margin-bottom: 2rem;
+        }
+
+        .mission-highlight {
+            background: rgba(74, 144, 226, 0.15);
+            border-left: 4px solid var(--secondary-accent);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+        }
+
+        .tech-box {
+            background: rgba(212, 117, 78, 0.1);
+            border: 2px dashed var(--primary-accent);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .tech-box h3 {
+            margin-bottom: 1rem;
+        }
+
+        .tech-list {
+            list-style: none;
+        }
+
+        .tech-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tech-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-accent);
+            font-weight: bold;
+        }
+
+        /* Community Partners */
+        .community {
+            background: var(--bg-depth);
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .partner-card {
+            background: linear-gradient(135deg, rgba(212, 117, 78, 0.1) 0%, rgba(74, 144, 226, 0.1) 100%);
+            border: 1px solid var(--primary-accent);
+            padding: 2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--secondary-accent);
+            background: linear-gradient(135deg, rgba(212, 117, 78, 0.15) 0%, rgba(74, 144, 226, 0.15) 100%);
+        }
+
+        .partner-category {
+            font-size: 0.85rem;
+            color: var(--primary-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .partner-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Budget Section */
+        .budget {
+            background: var(--primary-dark);
+        }
+
+        .budget-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin-top: 3rem;
+        }
+
+        .budget-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(212, 117, 78, 0.2);
+        }
+
+        .budget-item:last-child {
+            border-bottom: none;
+        }
+
+        .budget-amount {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-accent);
+            min-width: 120px;
+            margin-right: 2rem;
+        }
+
+        .budget-label {
+            flex: 1;
+        }
+
+        .budget-label h3 {
+            margin-bottom: 0.3rem;
+        }
+
+        .budget-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .budget-visual {
+            background: rgba(212, 117, 78, 0.1);
+            border: 2px solid var(--primary-accent);
+            padding: 2rem;
+            border-radius: 4px;
+        }
+
+        .budget-bar {
+            display: flex;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+
+        .budget-bar-label {
+            width: 180px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .budget-bar-fill {
+            flex: 1;
+            height: 30px;
+            background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+            border-radius: 4px;
+            margin: 0 1rem;
+            position: relative;
+        }
+
+        .budget-bar-percent {
+            width: 50px;
+            text-align: right;
+            font-weight: bold;
+            color: var(--primary-accent);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: var(--bg-depth);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            position: relative;
+            padding: 2rem;
+            background: rgba(74, 144, 226, 0.1);
+            border-left: 4px solid var(--secondary-accent);
+            counter-increment: step-counter;
+        }
+
+        .step::before {
+            content: counter(step-counter);
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            background: var(--primary-dark);
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--secondary-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--secondary-accent);
+        }
+
+        counter-reset: step-counter;
+
+        .step h3 {
+            margin-top: 1rem;
+            color: var(--secondary-accent);
+        }
+
+        /* Resources Section */
+        .resources {
+            background: var(--primary-dark);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .resource-item {
+            background: var(--bg-depth);
+            padding: 2rem;
+            border: 1px solid var(--primary-accent);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .resource-item:hover {
+            border-color: var(--secondary-accent);
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.2);
+        }
+
+        .resource-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-depth);
+            padding: 3rem 2rem;
+            border-top: 2px solid var(--primary-accent);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 117, 78, 0.2);
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .mission-content {
+                grid-template-columns: 1fr;
+            }
+
+            .budget-breakdown {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                margin-top: 60px;
+                min-height: 80vh;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Crisis Bar -->
+    <div class="crisis-bar">
+        🚨 IN CRISIS? <a href="tel:988">Call 988 (Suicide & Crisis Lifeline)</a> | <a href="tel:1-800-799-7233">National Domestic Violence Hotline: 1-800-799-7233</a>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">DadAI</div>
+        <ul>
+            <li><a href="#mission">Mission</a></li>
+            <li><a href="#stats">Impact</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#partners">Community</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>You're Not Alone</h1>
+            <p class="hero-subtitle">Faith-rooted AI support for fathers navigating custody loss, parental alienation, and court bias—powered by a decentralized community.</p>
+            
+            <div>
+                <div class="hero-stat">8.6× higher suicide risk for separated fathers under 34</div>
+                <div class="hero-stat">91% of AI models assign caregiving responsibility to mothers</div>
+                <div class="hero-stat">Nearly 50% of noncustodial fathers experience health deterioration</div>
+            </div>
+
+            <div>
+                <a href="#contact" class="cta-button">Get Support Now</a>
+                <a href="#partners" class="cta-button cta-secondary">Find Your Community</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission" id="mission">
+        <div class="section-title">
+            <h2>Our Mission</h2>
+        </div>
+        <div class="mission-content">
+            <div class="mission-text">
+                <p>The DadAI Initiative is a faith-rooted, decentralized AI platform built on accessible single-board computers (Orange Pi 5 Plus & Raspberry Pi) that serves fathers navigating custody loss, parental alienation, and systemic bias in family courts across DeKalb County, Georgia.</p>
+                
+                <div class="mission-highlight">
+                    "We use <strong>federated learning</strong> to debias foundational AI models, creating judgment-free tools that reflect the real experiences of fathers—while protecting your data and working offline, even when the internet fails."
+                </div>
+
+                <p>We're distributed through your community: Presbyterian, Methodist, and Baptist churches, St. Vincent de Paul Georgia, legal aid organizations, mental health providers, and school advocacy networks.</p>
+            </div>
+
+            <div class="tech-box">
+                <h3>Decentralized. Offline-First. Community-Powered.</h3>
+                <ul class="tech-list">
+                    <li><strong>Runs locally</strong> on affordable single-board computers</li>
+                    <li><strong>Works offline</strong> when internet isn't available</li>
+                    <li><strong>No data harvesting</strong> — your information stays in your community</li>
+                    <li><strong>Faith-integrated</strong> — spiritual support alongside practical tools</li>
+                    <li><strong>Federated learning</strong> — AI improves while protecting your privacy</li>
+                    <li><strong>Legal & mental health integration</strong> — real support networks</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="statistics" id="stats">
+        <div class="section-title">
+            <h2>The Crisis We're Addressing</h2>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">8.6×</div>
+                <div class="stat-label">Higher suicide risk for separated fathers under 34</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">91%</div>
+                <div class="stat-label">of AI models assign caregiving to mothers vs 23% for fathers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">~50%</div>
+                <div class="stat-label">of noncustodial fathers experience physical health deterioration</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Fathers in DeKalb County navigating custody & alienation</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how">
+        <div class="section-title">
+            <h2>How DadAI Works</h2>
+        </div>
+        <div class="process-steps">
+            <div class="step">
+                <h3>Connect with Your Community</h3>
+                <p>Find support through faith-based partners, legal aid, mental health providers, and other fathers in DeKalb County who understand your journey.</p>
+            </div>
+            <div class="step">
+                <h3>Access Offline AI Tools</h3>
+                <p>Get judgment-free guidance, legal frameworks, and mental health resources from AI trained to understand your specific challenges—no internet required.</p>
+            </div>
+            <div class="step">
+                <h3>Share Your Story Safely</h3>
+                <p>Your data improves DadAI's understanding of father experiences while staying completely local and private. No harvesting. No surveillance.</p>
+            </div>
+            <div class="step">
+                <h3>Build Resilience Together</h3>
+                <p>Participate in community, legal, mental health, and school advocacy programs designed by and for fathers facing similar battles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Partners -->
+    <section class="community" id="partners">
+        <div class="section-title">
+            <h2>Our Community Partners</h2>
+        </div>
+        <p style="text-align: center; margin-bottom: 3rem;">Distributed through trusted faith and community organizations across DeKalb County.</p>
+        <div class="partners-grid">
+            <div class="partner-card">
+                <div class="partner-category">Faith Communities</div>
+                <div class="partner-name">Presbyterian Church</div>
+                <p>Spiritual guidance, community gatherings, and pastoral counseling integrated with DadAI support.</p>
+            </div>
+            <div class="partner-card">
+                <div class="partner-category">Faith Communities</div>
+                <div class="partner-name">Methodist Church</div>
+                <p>Community fellowship, youth advocacy, and family support programs for fathers in transition.</p>
+            </div>
+            <div class="partner-card">
+                <div class="partner-category">Faith Communities</div>
+                <div class="partner-name">Baptist Church</div>
+                <p>Pastoral care, group support meetings, and crisis intervention rooted in faith.</p>
+            </div>
+            <div class="partner-card">
+                <div class="partner-category">Social Services</div>
+                <div class="partner-name">St. Vincent de Paul Georgia</div>
+                <p>Practical aid, emergency assistance, and case management for fathers in financial crisis.</p>
+            </div>
+            <div class="partner-card">
+                <div class="partner-category">Legal Support</div>
+                <div class="partner-name">Legal Aid Organizations</div>
+                <p>Pro bono family law, custody advocacy, and court support for unrepresented fathers.</p>
+            </div>
+            <div class="partner-card">
+                <div class="partner-category">Mental Health</div>
+                <div class="partner-name">Crisis Counseling & Therapy</div>
+                <p>Individual and group mental health support, trauma-informed care for custody-related grief.</p>
+            </div>
+            <div class="partner-card">
+                <div class="partner-category">Education & Advocacy</div>
+                <div class="partner-name">School Advocacy Partners</div>
+                <p>Support for father involvement in children's education despite custody barriers.</p>
+            </div>
+            <div class="partner-card">
+                <div class="partner-category">Community</div>
+                <div class="partner-name">Fathers in DeKalb County</div>
+                <p>Peer-to-peer support networks, shared experience, and collective problem-solving.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Budget Section -->
+    <section class="budget">
+        <div class="section-title">
+            <h2>Year One Investment ($150,000)</h2>
+        </div>
+        <div class="budget-breakdown">
+            <div>
+                <div class="budget-item">
+                    <div class="budget-amount">$45K</div>
+                    <div class="budget-label">
+                        <h3>Program Director</h3>
+                        <div class="budget-desc">Leadership, partnership coordination, outcome measurement</div>
+                    </div>
+                </div>
+                <div class="budget-item">
+                    <div class="budget-amount">$20K</div>
+                    <div class="budget-label">
+                        <h3>Assistant Director</h3>
+                        <div class="budget-desc">Operations, community engagement, administrative support</div>
+                    </div>
+                </div>
+                <div class="budget-item">
+                    <div class="budget-amount">$20K</div>
+                    <div class="budget-label">
+                        <h3>AI Specialist</h3>
+                        <div class="budget-desc">Model development, debiasing, federated learning implementation</div>
+                    </div>
+                </div>
+                <div class="budget-item">
+                    <div class="budget-amount">$27K</div>
+                    <div class="budget-label">
+                        <h3>Facilitators & Chaplains</h3>
+                        <div class="budget-desc">Faith-rooted group leaders, legal advisors, mental health support</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="budget-visual">
+                <h3>Budget Allocation</h3>
+                <div class="budget-bar">
+                    <div class="budget-bar-label">Program Director</div>
+                    <div class="budget-bar-fill" style="width: calc(45/150 * 100%);"></div>
+                    <div class="budget-bar-percent">30%</div>
+                </div>
+                <div class="budget-bar">
+                    <div class="budget-bar-label">AI Specialist</div>
+                    <div class="budget-bar-fill" style="width: calc(20/150 * 100%);"></div>
+                    <div class="budget-bar-percent">13%</div>
+                </div>
+                <div class="budget-bar">
+                    <div class="budget-bar-label">Assistant Director</div>
+                    <div class="budget-bar-fill" style="width: calc(20/150 * 100%);"></div>
+                    <div class="budget-bar-percent">13%</div>
+                </div>
+                <div class="budget-bar">
+                    <div class="budget-bar-label">Facilitators/Chaplains/Legal</div>
+                    <div class="budget-bar-fill" style="width: calc(27/150 * 100%);"></div>
+                    <div class="budget-bar-percent">18%</div>
+                </div>
+                <div class="budget-bar">
+                    <div class="budget-bar-label">Hardware (Orange Pi, Raspberry Pi)</div>
+                    <div class="budget-bar-fill" style="width: calc(26/150 * 100%);"></div>
+                    <div class="budget-bar-percent">17%</div>
+                </div>
+                <div class="budget-bar">
+                    <div class="budget-bar-label">Venue & Events</div>
+                    <div class="budget-bar-fill" style="width: calc(12/150 * 100%);"></div>
+                    <div class="budget-bar-percent">8%</div>
+                </div>
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(212, 117, 78, 0.3);">
+                    <strong>Total Year One Budget: $150,000</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="resources" id="resources">
+        <div class="section-title">
+            <h2>Support Resources</h2>
+        </div>
+        <div class="resources-grid">
+            <div class="resource-item">
+                <div class="resource-icon">🆘</div>
+                <h3>Crisis Support</h3>
+                <p><strong>988:</strong> Suicide & Crisis Lifeline (call or text 988)</p>
+                <p><strong>1-800-273-8255:</strong> National Suicide Prevention Lifeline</p>
+            </div>
+            <div class="resource-item">
+                <div class="resource-icon">⚖️</div>
+                <h3>Legal Aid</h3>
+                <p>Connect with family law advocates through partner organizations</p>
+                <p>Free/low-cost custody and parenting time representation</p>
+            </div>
+            <div class="resource-item">
+                <div class="resource-icon">🧠</div>
+                <h3>Mental Health</h3>
+                <p>Trauma-informed therapy for custody-related grief and loss</p>
+                <p>Group support meetings with other fathers</p>
+            </div>
+            <div class="resource-item">
+                <div class="resource-icon">🙏</div>
+                <h3>Spiritual Support</h3>
+                <p>Faith-rooted community through Presbyterian, Methodist, Baptist churches</p>
+                <p>Pastoral counseling and prayer support</p>
+            </div>
+            <div class="resource-item">
+                <div class="resource-icon">📚</div>
+                <h3>Educational Tools</h3>
+                <p>AI-powered guides on custody law, parenting strategies, school advocacy</p>
+                <p>Works offline—no internet required</p>
+            </div>
+            <div class="resource-item">
+                <div class="resource-icon">🤝</div>
+                <h3>Community</h3>
+                <p>Connect with other fathers navigating similar challenges</p>
+                <p>Peer support networks and group events</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>DadAI Initiative</h3>
+                <p>Founded by Caleb Jr. P</p>
+                <p>DeKalb County, Georgia</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">A faith-rooted, decentralized AI platform for fathers navigating custody loss and parental alienation.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#mission">Our Mission</a></li>
+                    <li><a href="#stats">Impact & Statistics</a></li>
+                    <li><a href="#how">How It Works</a></li>
+                    <li><a href="#partners">Community Partners</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Crisis Resources</h3>
+                <ul>
+                    <li><a href="tel:988">988 - Suicide & Crisis Lifeline</a></li>
+                    <li><a href="tel:1-800-799-7233">1-800-799-7233 - Domestic Violence</a></li>
+                    <li><a href="tel:1-800-273-8255">1-800-273-8255 - Suicide Prevention</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Get Involved</h3>
+                <ul>
+                    <li><a href="mailto:contact@dadai.org">contact@dadai.org</a></li>
+                    <li><a href="tel:470-XXX-XXXX">470-XXX-XXXX (Coming Soon)</a></li>
+                    <li><a href="#">Join Our Newsletter</a></li>
+                    <li><a href="#">Partner With Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 DadAI Initiative. Built by and for fathers in crisis. Faith-rooted. Community-powered. Offline-first.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(10, 20, 40, 0.99)';
+            } else {
+                nav.style.background = 'rgba(10, 20, 40, 0.98)';
+            }
+        });
+
+        // Staggered animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card, .partner-card, .step, .resource-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
